@@ -3,1318 +3,513 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FDE人材・支援サービス | Service（サービス） | マルワソフト株式会社</title>
-  <meta name="description" content="現場に入り込み、最短で動く成果物を作るテックパートナー。提言で終わらない、丸投げにしない。マルワソフト株式会社（maruwaSoft K.K.）のFDE（Forward Deployed Engineer）人材・支援サービス。">
-  
-  <!-- Google Fonts: Inter, Plus Jakarta Sans & Noto Sans JP -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  
+  <title>FDE人材提案サービス | マルワソフト株式会社</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Noto Sans JP & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', '"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
           },
           colors: {
             brand: {
-              blue: '#0066CC',
-              blueDark: '#004C99',
-              blueLight: '#EFF6FF',
-              sky: '#0284C7',
-              cyan: '#06B6D4',
-              navy: '#0F172A',
-              navyLight: '#1E293B',
-              slate: '#334155',
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#ea580c', // オレンジ基調
+              600: '#d9480f',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12',
             }
-          },
-          boxShadow: {
-            'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
-            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
-            'glow-blue': '0 10px 30px -5px rgba(0, 102, 204, 0.32)',
           }
         }
       }
     }
   </script>
-
   <style>
-    .reveal {
+    /* カスタムスクロールアニメーション用クラス */
+    .fade-in-up {
       opacity: 0;
       transform: translateY(24px);
-      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
     }
-    .reveal.active {
+    .fade-in-up.visible {
       opacity: 1;
       transform: translateY(0);
     }
+    /* グリッド背景パターン */
     .bg-grid-pattern {
-      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(234, 88, 12, 0.12) 1px, transparent 1px);
       background-size: 24px 24px;
-    }
-    .bg-grid-dark {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    @keyframes pulse-ring {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      50% { transform: scale(1.08); opacity: 0.25; }
-      100% { transform: scale(0.95); opacity: 0.7; }
-    }
-    .animate-pulse-ring {
-      animation: pulse-ring 3.5s infinite ease-in-out;
-    }
-    @keyframes dash-flow {
-      to { stroke-dashoffset: -24; }
-    }
-    .animate-dash {
-      stroke-dasharray: 6 6;
-      animation: dash-flow 1.5s linear infinite;
     }
   </style>
 </head>
-<body class="bg-white text-brand-navy font-sans antialiased selection:bg-brand-blue selection:text-white overflow-x-hidden">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
 
-  <!-- 1. マルワソフト株式会社 コーポレート共通ヘッダー ＋ サービスサブナビゲーション -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
-    <!-- 上段：コーポレート共通バー -->
-    <div class="border-b border-slate-200 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-14 sm:h-16">
-          <!-- マルワソフト コーポレートロゴ -->
-          <a href="https://www.maruwasoft.co.jp/" class="flex items-center gap-2.5 group">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-blue text-white font-display font-black text-base shadow-sm group-hover:bg-brand-blueDark transition-colors">
-              M
-            </span>
-          <!-- マルワソフト コーポレートロゴ（シンプル・タイポグラフィベース） -->
-          <a href="https://www.maruwasoft.co.jp/" class="flex items-baseline gap-2.5 group">
-            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-brand-navy group-hover:text-brand-blue transition-colors leading-none">
-              maruwa<span class="text-brand-blue">Soft</span>
-            </span>
-            <span class="text-[11px] font-medium text-slate-500 hidden sm:inline-block">
-              マルワソフト株式会社
-            </span>
+  <!-- 1. ヘッダー（ナビゲーション） -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- マルワソフト株式会社 添付ロゴ差し替え -->
+        <a href="https://www.maruwasoft.co.jp/" target="_blank" rel="noopener noreferrer" class="flex items-center group" aria-label="マルワソフト株式会社 公式サイトへ">
+  <img src="./maruwalogo.png" alt="マルワソフト株式会社" class="h-9 w-auto object-contain group-hover:opacity-90 transition-opacity">
+</a>
+
+        <!-- デスクトップナビゲーション -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#definition" class="text-sm font-bold text-slate-600 hover:text-brand-500 transition-colors">FDEの定義・価値</a>
+          <a href="#comparison" class="text-sm font-bold text-slate-600 hover:text-brand-500 transition-colors">従来モデルとの比較</a>
+          <a href="#process" class="text-sm font-bold text-slate-600 hover:text-brand-500 transition-colors">導入プロセス</a>
+          <a href="#contact" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 shadow-md shadow-brand-500/25 hover:shadow-lg hover:shadow-brand-500/30 transition-all transform hover:-translate-y-0.5">
+            お問い合わせ
+            <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
           </a>
+        </nav>
 
-          <!-- コーポレートグローバルメニュー（公式サイト準拠） -->
-          <div class="hidden lg:flex items-center gap-7 text-xs font-bold text-slate-700">
-            <a href="https://www.maruwasoft.co.jp/service.html" class="text-brand-blue border-b-2 border-brand-blue py-5 tracking-wide">Service</a>
-            <a href="https://www.maruwasoft.co.jp/company.html" class="hover:text-brand-blue transition-colors py-5 tracking-wide">Company</a>
-            <a href="https://www.maruwasoft.co.jp/recruit.html" class="hover:text-brand-blue transition-colors py-5 tracking-wide">Recruit</a>
-            <span class="text-slate-300">|</span>
-            <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-blue text-white hover:bg-brand-blueDark transition-colors tracking-wide shadow-sm">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-              Contact
-            </a>
-          </div>
-
-          <!-- モバイルメニューボタン -->
-          <button id="mobile-menu-btn" type="button" aria-label="メニューを開く" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-              <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-          </button>
-        </div>
+        <!-- モバイルメニューボタン -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="メニューを開く">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
       </div>
     </div>
 
-    <!-- 下段：サービス固有ローカルナビゲーション（LP内アンカー） -->
-    <div class="hidden lg:block bg-slate-50/95 backdrop-blur-md border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-12">
-          <a href="#" class="flex items-center gap-2.5">
-            <span class="px-2 py-0.5 rounded bg-brand-blue text-white font-display font-extrabold text-xs">FDE</span>
-            <span class="font-bold text-sm text-brand-navy">FDE人材サービス</span>
-          </a>
-
-          <nav class="flex items-center gap-7 text-xs font-bold text-slate-600">
-            <a href="#" class="hover:text-brand-blue transition-colors">TOP</a>
-            <a href="#challenges" class="hover:text-brand-blue transition-colors">DXの課題</a>
-            <a href="#about-fde" class="hover:text-brand-blue transition-colors">FDEとは</a>
-            <a href="#comparison" class="hover:text-brand-blue transition-colors">比較優位性</a>
-            <a href="#stance" class="hover:text-brand-blue transition-colors">共創スタンス</a>
-            <a href="#workflow" class="hover:text-brand-blue transition-colors">導入プロセス</a>
-          </nav>
-
-          <div class="flex items-center gap-3">
-            <a href="#contact" class="px-4 py-1.5 rounded-lg bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition-colors">
-              資料請求・無料相談
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- モバイルドロワーメニュー -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
-      <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">FDE人材サービス メニュー</p>
-      <a href="#challenges" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-blue">DX・システム開発の課題</a>
-      <a href="#about-fde" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-blue">FDEとは</a>
-      <a href="#comparison" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-blue">既存支援モデルとの比較優位性</a>
-      <a href="#stance" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-blue">共創スタンス</a>
-      <a href="#workflow" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-blue">業務改善までの道のり</a>
-      <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
-        <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3 rounded-lg bg-brand-blue text-white text-sm font-bold">
-          資料請求・お問い合わせ
-        </a>
-        <a href="https://www.maruwasoft.co.jp/service.html" class="block w-full text-center px-5 py-2.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">
-          ← サービス一覧（Service）へ戻る
-        </a>
-      </div>
+    <!-- モバイルナビゲーションメニュー -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+      <a href="#definition" class="block px-3 py-2 rounded-lg text-base font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-500">FDEの定義・価値</a>
+      <a href="#comparison" class="block px-3 py-2 rounded-lg text-base font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-500">従来モデルとの比較</a>
+      <a href="#process" class="block px-3 py-2 rounded-lg text-base font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-500">導入プロセス</a>
+      <a href="#contact" class="block w-full text-center px-4 py-3 mt-4 rounded-xl text-base font-bold text-white bg-brand-500 hover:bg-brand-600">お問い合わせ</a>
     </div>
   </header>
 
-  <!-- パンくずリスト -->
-  <div class="pt-14 sm:pt-16 lg:pt-28 bg-slate-50 border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
-      <nav aria-label="パンくずリスト" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-        <a href="https://www.maruwasoft.co.jp/" class="hover:text-brand-blue transition-colors">HOME</a>
-        <span>&gt;</span>
-        <a href="https://www.maruwasoft.co.jp/service.html" class="hover:text-brand-blue transition-colors">Service（サービス一覧）</a>
-        <span>&gt;</span>
-        <span class="text-slate-700 font-medium">FDE人材・支援サービス</span>
-      </nav>
-    </div>
-  </div>
+  <main>
+    <!-- 2. ヒーローセクション -->
+    <section class="relative overflow-hidden bg-white bg-grid-pattern pt-16 pb-24 lg:pt-28 lg:pb-36 border-b border-slate-200/60">
+      <!-- 装飾用グラデーションブロブ -->
+      <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-100/60 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-amber-100/50 blur-3xl pointer-events-none"></div>
 
-  <!-- 2. ヒーローセクション（ファーストビュー） -->
-  <section class="relative py-14 lg:py-24 bg-grid-pattern overflow-hidden">
-    <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-[600px] h-[600px] bg-brand-blue/5 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[500px] h-[500px] bg-brand-cyan/5 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <!-- サービスカテゴリタグ -->
-      <div class="flex flex-wrap items-center gap-2 mb-6">
-        <span class="px-2.5 py-1 rounded bg-brand-blue text-white text-xs font-bold">NEW SERVICE</span>
-        <span class="px-2.5 py-1 rounded bg-brand-navy text-white text-xs font-bold">FDE人材・FDE支援サービス</span>
-        <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium">人材派遣・SES</span>
-        <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium">受託開発</span>
-        <span class="px-2.5 py-1 rounded bg-brand-blueLight text-brand-blue border border-blue-200 text-xs font-bold">DX推進・内製化支援</span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        
-        <!-- 左側：コピー＆CTA -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-display font-semibold tracking-wide shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
-            <span>FORWARD DEPLOYED ENGINEER</span>
-            <span class="text-slate-400">|</span>
-            <span class="text-slate-300">maruwaSoft K.K.</span>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs sm:text-sm font-bold mb-8 shadow-sm">
+            <span class="flex h-2 w-2 rounded-full bg-brand-500 animate-pulse"></span>
+            Forward Deployed Engineer 人材提案サービス
           </div>
-
-          <h1 class="text-3xl sm:text-5xl lg:text-[50px] font-black text-brand-navy leading-[1.2] tracking-tight">
-            現場に入り込み、<br>
-            <span class="text-brand-blue relative inline-block">
-              最短で動く成果物
-              <span class="absolute bottom-1 left-0 w-full h-3 bg-brand-blue/10 -z-10 rounded"></span>
-            </span>を作る<br>
-            テックパートナー
+          
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.2] mb-6">
+            現場の課題を、<br class="sm:hidden" />その場でコードに変える。<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-amber-500">FDE人材提案サービス</span>
           </h1>
-
-          <p class="text-lg sm:text-xl font-bold text-slate-800 border-l-4 border-brand-blue pl-4 py-1">
-            提言で終わらない。丸投げにしない。
+          
+          <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-10 font-medium">
+            ビジネスとテクノロジーの最前線にエンジニアを直接配備し、<br class="hidden sm:inline" />
+            スピード感ある課題解決とプロダクト実装を実現します。
           </p>
-
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-            「人材派遣・SES」「受託開発」で培った現場力をベースに、マルワソフト株式会社が新たに提案するFDE（Forward Deployed Engineer）人材サービス。分厚い仕様書や長期の要件定義を排し、現場の最前線で課題を特定して数日単位でプロトタイプを実装します。
-          </p>
-
-          <div class="pt-3 flex flex-col sm:flex-row gap-4">
-            <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-brand-blue text-white font-bold text-base hover:bg-brand-blueDark transition-all shadow-glow-blue group">
-              <span>資料請求・お問い合わせ</span>
-              <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-              </svg>
+          
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 shadow-lg shadow-brand-500/30 hover:shadow-xl hover:shadow-brand-500/40 transition-all transform hover:-translate-y-0.5">
+              まずは相談する
+              <i data-lucide="message-square" class="w-5 h-5 ml-2"></i>
             </a>
-            <a href="#about-fde" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-white text-brand-navy border-2 border-slate-300 font-bold text-base hover:border-brand-navy hover:bg-slate-50 transition-all">
-              FDE人材サービスの詳細を見る
-            </a>
-          </div>
-
-          <!-- 信頼指標バッジ -->
-          <div class="pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-lg">
-            <div>
-              <p class="text-xs text-slate-500 font-medium">検証スピード</p>
-              <p class="text-lg sm:text-xl font-extrabold text-brand-navy font-display">数日単位<span class="text-xs font-normal text-slate-600 ml-1">で構築</span></p>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500 font-medium">参画スタイル</p>
-              <p class="text-lg sm:text-xl font-extrabold text-brand-navy font-display">1名〜<span class="text-xs font-normal text-slate-600 ml-1">柔軟に対応</span></p>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500 font-medium">プロジェクトゴール</p>
-              <p class="text-lg sm:text-xl font-extrabold text-brand-blue font-display">完全内製化<span class="text-xs font-normal text-slate-600 ml-1">・自走</span></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 右側：FDE連携エコシステム SVG/CSS ダイアグラム -->
-        <div class="lg:col-span-5">
-          <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200/80">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-display font-bold uppercase tracking-wider text-slate-400">FDE Deployment Model</span>
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue bg-brand-blueLight px-3 py-1 rounded-full">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span> リアルタイム共創
-              </span>
-            </div>
-
-            <div class="relative w-full aspect-[4/4.2] flex items-center justify-center">
-              <svg viewBox="0 0 400 420" class="w-full h-full overflow-visible" aria-label="貴社現場・FDE人材・マルワソフトの柔軟な伴走体制の連携図">
-                <defs>
-                  <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#0F172A"/>
-                    <stop offset="100%" stop-color="#1E293B"/>
-                  </linearGradient>
-                  <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#0066CC"/>
-                    <stop offset="100%" stop-color="#0284C7"/>
-                  </linearGradient>
-                  <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
-                    <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.1"/>
-                  </filter>
-                </defs>
-
-                <circle cx="200" cy="210" r="165" fill="none" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <circle cx="200" cy="210" r="110" fill="none" stroke="#CBD5E1" stroke-width="1"/>
-
-                <path d="M 200 105 L 200 165" stroke="#0066CC" stroke-width="3" class="animate-dash"/>
-                <path d="M 200 255 L 200 315" stroke="#0F172A" stroke-width="3" class="animate-dash"/>
-                <path d="M 295 85 C 365 130, 365 210, 290 215" fill="none" stroke="#0066CC" stroke-width="2" stroke-linecap="round"/>
-                <path d="M 105 215 C 35 210, 35 130, 105 85" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-
-                <!-- ノード1（上部）：クライアント企業の現場 -->
-                <g transform="translate(65, 20)" filter="url(#cardShadow)">
-                  <rect x="0" y="0" width="270" height="82" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
-                  <rect x="14" y="16" width="50" height="50" rx="12" fill="#F1F5F9"/>
-                  <path d="M31 52V32L39 27L47 32V52M36 37H42M36 43H42" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <text x="76" y="36" font-size="11" font-weight="700" fill="#64748B" font-family="Plus Jakarta Sans, sans-serif">CLIENT FRONT-LINE</text>
-                  <text x="76" y="57" font-size="15" font-weight="800" fill="#0F172A" font-family="Noto Sans JP, sans-serif">貴社の業務現場・事業部門</text>
-                </g>
-
-                <!-- ノード2（中央コア）：FDEエンジニア -->
-                <g transform="translate(50, 160)" filter="url(#cardShadow)">
-                  <rect x="-6" y="-6" width="312" height="104" rx="22" fill="#0066CC" opacity="0.12" class="animate-pulse-ring"/>
-                  <rect x="0" y="0" width="300" height="92" rx="18" fill="url(#blueGrad)"/>
-                  <circle cx="48" cy="46" r="26" fill="#FFFFFF" fill-opacity="0.18"/>
-                  <path d="M44 34L36 46L44 58M52 34L60 46L52 58" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <text x="86" y="32" font-size="11" font-weight="700" fill="#BFDBFE" font-family="Plus Jakarta Sans, sans-serif">FORWARD DEPLOYED ENGINEER</text>
-                  <text x="86" y="54" font-size="17" font-weight="900" fill="#FFFFFF" font-family="Noto Sans JP, sans-serif">現場常駐 FDE人材</text>
-                  <text x="86" y="74" font-size="11.5" font-weight="500" fill="#E0F2FE" font-family="Noto Sans JP, sans-serif">真因特定 × 数日単位プロトタイプ実装</text>
-                </g>
-
-                <!-- ノード3（下部）：マルワソフトの柔軟な人材・開発基盤 -->
-                <g transform="translate(45, 310)" filter="url(#cardShadow)">
-                  <rect x="0" y="0" width="310" height="86" rx="16" fill="url(#navyGrad)"/>
-                  <rect x="14" y="18" width="50" height="50" rx="12" fill="#FFFFFF" fill-opacity="0.1"/>
-                  <path d="M29 45L35 51L49 35" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <text x="74" y="35" font-size="10.2" font-weight="700" fill="#7DD3FC" font-family="Plus Jakarta Sans, sans-serif">MARUWASOFT FLEXIBLE BASE</text>
-                  <text x="74" y="56" font-size="13.8" font-weight="800" fill="#FFFFFF" font-family="Noto Sans JP, sans-serif">マルワソフトの柔軟な人材・開発基盤</text>
-                  <text x="74" y="73" font-size="10.2" font-weight="400" fill="#CBD5E1" font-family="Noto Sans JP, sans-serif">Web・オープン・アプリ開発 × 1名〜チーム編成</text>
-                </g>
-
-                <g transform="translate(312, 132)">
-                  <rect x="0" y="0" width="76" height="24" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
-                  <text x="38" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0066CC" font-family="Noto Sans JP, sans-serif">即時実証</text>
-                </g>
-                <g transform="translate(12, 132)">
-                  <rect x="0" y="0" width="76" height="24" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/>
-                  <text x="38" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A" font-family="Noto Sans JP, sans-serif">課題抽出</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. CURRENT CHALLENGES（DX・システム開発における4つの停滞） -->
-  <section id="challenges" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-        <span class="inline-block font-display text-xs sm:text-sm font-extrabold tracking-widest uppercase text-brand-blue mb-3">
-          CURRENT CHALLENGES
-        </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-brand-navy tracking-tight mb-4">
-          DX・システム開発における<span class="text-brand-blue">4つの停滞</span>
-        </h2>
-        <p class="text-base sm:text-lg text-slate-600">
-          従来の外部委託やコンサルティングでは解消できない、現場のリアルなボトルネックが存在します。
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-        <!-- Card 01 -->
-        <div class="reveal bg-white rounded-3xl p-7 shadow-card border border-slate-200/70 hover:border-brand-blue/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between mb-6">
-              <span class="font-display text-3xl font-extrabold text-slate-200 group-hover:text-brand-blue transition-colors">01</span>
-              <div class="w-12 h-12 rounded-2xl bg-slate-100 group-hover:bg-brand-blueLight flex items-center justify-center text-brand-navy group-hover:text-brand-blue transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                </svg>
-              </div>
-            </div>
-            <h3 class="text-xl font-bold text-brand-navy mb-3">戦略のみで停止</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              提言のみで導入に向けた具体的計画やテストが行われず、美しいスライド資料や「絵に描いた餅」で終わってしまう。
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-400 group-hover:text-brand-blue transition-colors">
-            # 実行フェーズへの断絶
-          </div>
-        </div>
-
-        <!-- Card 02 -->
-        <div class="reveal bg-white rounded-3xl p-7 shadow-card border border-slate-200/70 hover:border-brand-blue/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group" style="transition-delay: 100ms;">
-          <div>
-            <div class="flex items-center justify-between mb-6">
-              <span class="font-display text-3xl font-extrabold text-slate-200 group-hover:text-brand-blue transition-colors">02</span>
-              <div class="w-12 h-12 rounded-2xl bg-slate-100 group-hover:bg-brand-blueLight flex items-center justify-center text-brand-navy group-hover:text-brand-blue transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-            </div>
-            <h3 class="text-xl font-bold text-brand-navy mb-3">要件定義の長期化</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              企業や現場の課題を全て解決しようと綿密な計画を作り込み、開発着手までに膨大な時間とコストがかかってしまう。
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-400 group-hover:text-brand-blue transition-colors">
-            # スピード感の喪失
-          </div>
-        </div>
-
-        <!-- Card 03 -->
-        <div class="reveal bg-white rounded-3xl p-7 shadow-card border border-slate-200/70 hover:border-brand-blue/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group" style="transition-delay: 200ms;">
-          <div>
-            <div class="flex items-center justify-between mb-6">
-              <span class="font-display text-3xl font-extrabold text-slate-200 group-hover:text-brand-blue transition-colors">03</span>
-              <div class="w-12 h-12 rounded-2xl bg-slate-100 group-hover:bg-brand-blueLight flex items-center justify-center text-brand-navy group-hover:text-brand-blue transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-              </div>
-            </div>
-            <h3 class="text-xl font-bold text-brand-navy mb-3">現場との乖離</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              様々な粒度の問題や課題が存在し、ヒアリングで言語化できる課題だけでなく現場でも意識されていない真因が埋もれる。
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-400 group-hover:text-brand-blue transition-colors">
-            # 使われないシステムの誕生
-          </div>
-        </div>
-
-        <!-- Card 04 -->
-        <div class="reveal bg-white rounded-3xl p-7 shadow-card border border-slate-200/70 hover:border-brand-blue/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group" style="transition-delay: 300ms;">
-          <div>
-            <div class="flex items-center justify-between mb-6">
-              <span class="font-display text-3xl font-extrabold text-slate-200 group-hover:text-brand-blue transition-colors">04</span>
-              <div class="w-12 h-12 rounded-2xl bg-slate-100 group-hover:bg-brand-blueLight flex items-center justify-center text-brand-navy group-hover:text-brand-blue transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                </svg>
-              </div>
-            </div>
-            <h3 class="text-xl font-bold text-brand-navy mb-3">ブラックボックス化</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              担当によって業務の進め方がまばらで、外部ベンダーに任せきりにすることで社内に技術知見や改善ノウハウが残らない。
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-400 group-hover:text-brand-blue transition-colors">
-            # 永続的な外部依存
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. CONCEPT DEFINITION（FDEとは何か） -->
-  <section id="about-fde" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-4xl mx-auto text-center mb-16 reveal">
-        <span class="inline-block font-display text-xs sm:text-sm font-extrabold tracking-widest uppercase text-brand-blue mb-3">
-          CONCEPT DEFINITION
-        </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-brand-navy tracking-tight mb-6">
-          FDE（Forward Deployed Engineer）とは
-        </h2>
-        <div class="inline-block bg-slate-900 text-white rounded-2xl px-6 py-4 sm:px-10 sm:py-5 shadow-soft">
-          <p class="text-base sm:text-xl font-bold leading-snug">
-            <span class="text-sky-400 font-extrabold">事業理解力</span>と<span class="text-sky-400 font-extrabold">超高速実装力</span>を兼ね備え、<br class="hidden sm:inline">
-            顧客の最前線に展開するエンジニア
-          </p>
-        </div>
-      </div>
-
-      <!-- 3つのコアバリュー -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-        <div class="reveal relative bg-white rounded-3xl p-8 border-2 border-slate-100 shadow-card hover:border-brand-navy transition-all">
-          <div class="w-14 h-14 rounded-2xl bg-brand-navy text-white font-display font-extrabold text-xl flex items-center justify-center mb-6 shadow-md">
-            01
-          </div>
-          <h3 class="text-xl font-extrabold text-brand-navy mb-3">
-            現場常駐型の共同推進
-          </h3>
-          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-            会議室ではなく現場で直接課題を抽出。業務フローを肌で理解しながら、貴社の担当者様と同じ目線で最適解を導きます。
-          </p>
-        </div>
-
-        <div class="reveal relative bg-white rounded-3xl p-8 border-2 border-slate-100 shadow-card hover:border-brand-blue transition-all" style="transition-delay: 100ms;">
-          <div class="w-14 h-14 rounded-2xl bg-brand-blue text-white font-display font-extrabold text-xl flex items-center justify-center mb-6 shadow-glow-blue">
-            02
-          </div>
-          <h3 class="text-xl font-extrabold text-brand-navy mb-3">
-            動くプロトタイプの即時検証
-          </h3>
-          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-            数日単位でテスト環境を構築し現場実証。机上の議論ではなく「実際に使ってみながら改善を重ねる」超高速サイクルを実現します。
-          </p>
-        </div>
-
-        <div class="reveal relative bg-white rounded-3xl p-8 border-2 border-slate-100 shadow-card hover:border-brand-navy transition-all" style="transition-delay: 200ms;">
-          <div class="w-14 h-14 rounded-2xl bg-brand-navy text-white font-display font-extrabold text-xl flex items-center justify-center mb-6 shadow-md">
-            03
-          </div>
-          <h3 class="text-xl font-extrabold text-brand-navy mb-3">
-            完全内製化・自走支援
-          </h3>
-          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-            開発した知見とコード資産をすべて企業側へ移管。ブラックボックスを作らず、プロジェクト終了後も貴社チームが自走できる体制を構築します。
-          </p>
-        </div>
-      </div>
-
-      <!-- ハイライトバナー：現場に寄り添うFDE人材 × マルワソフトの柔軟な伴走力 -->
-      <div class="reveal rounded-3xl bg-gradient-to-r from-brand-navy via-slate-900 to-brand-navyLight p-8 sm:p-12 text-white relative overflow-hidden shadow-soft">
-        <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-brand-blue/20 skew-x-12 translate-x-12 pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-          <div class="space-y-3 max-w-3xl">
-            <div class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-widest text-sky-400">
-              <span class="w-2 h-2 rounded-full bg-brand-cyan"></span>
-              AGILITY &amp; FLEXIBILITY
-            </div>
-            <h3 class="text-2xl sm:text-3xl font-black leading-tight">
-              現場に寄り添うFDE人材 <span class="text-sky-400 mx-1">×</span> マルワソフトの柔軟な伴走力
-            </h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              大きな組織のしがらみがないからこそ、1名からのスポット参画や迅速なチーム編成まで状況に応じて柔軟に対応。Web・オープン系・スマホアプリ開発で培った確かな技術力と、フットワークの軽い伴走で貴社のDXを加速させます。
-            </p>
-          </div>
-          <div class="shrink-0">
-            <a href="#contact" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white text-brand-navy font-bold text-sm hover:bg-slate-100 transition-colors shadow-sm">
-              支援体制について相談する
-              <svg class="w-4 h-4 ml-2 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-              </svg>
+            <a href="#definition" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-slate-700 bg-white border-2 border-slate-200 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-500 transition-all">
+              サービス詳細を見る
+              <i data-lucide="chevron-down" class="w-5 h-5 ml-2"></i>
             </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 5. POSITIONING MATRIX（既存支援モデルとの比較優位性） -->
-  <section id="comparison" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-14 reveal">
-        <span class="inline-block font-display text-xs sm:text-sm font-extrabold tracking-widest uppercase text-brand-blue mb-3">
-          POSITIONING MATRIX
-        </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-brand-navy tracking-tight mb-4">
-          既存支援モデルとの比較優位性
-        </h2>
-        <p class="text-base sm:text-lg text-slate-600">
-          コンサルティングと受託開発・SESの「空白地帯」を埋める新しいアプローチ。<br class="hidden sm:inline">
-          各モデルを選択して詳細を比較できます。
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
-        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-8 shadow-soft border border-slate-200/80">
-          <div class="text-center mb-3">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-navy text-white text-xs font-bold">
-              ▲ 事業・業務課題への深い踏み込み（伴走・内製化）
-            </span>
-          </div>
-
-          <div class="relative py-4">
-            <div class="absolute inset-y-2 left-1/2 -translate-x-1/2 w-0.5 bg-slate-200 pointer-events-none"></div>
-            <div class="absolute inset-x-2 top-1/2 -translate-y-1/2 h-0.5 bg-slate-200 pointer-events-none"></div>
-
-            <div class="grid grid-cols-2 gap-3 sm:gap-5 relative z-10">
-              <button type="button" data-model="consulting" class="matrix-card text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-slate-50/80 hover:border-slate-400 transition-all focus:outline-none">
-                <span class="inline-block text-[10px] font-display font-bold uppercase tracking-wider text-slate-400 mb-1">Model A</span>
-                <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-2">戦略・ITコンサルティング</h3>
-                <ul class="text-xs text-slate-600 space-y-1 hidden sm:block">
-                  <li>・上流の課題整理や提言書作成が得意</li>
-                  <li>・実装や定着は顧客・別ベンダー任せ</li>
-                </ul>
-              </button>
-
-              <button type="button" data-model="fde" class="matrix-card active-matrix text-left p-4 sm:p-5 rounded-2xl border-2 border-brand-blue bg-brand-blueLight/70 shadow-glow-blue transition-all focus:outline-none relative overflow-hidden">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="inline-block text-[10px] font-display font-extrabold uppercase tracking-wider text-brand-blue">OUR SOLUTION</span>
-                  <span class="text-brand-blue text-sm">★</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-black text-brand-navy mb-2">当社のFDE支援サービス</h3>
-                <ul class="text-xs text-slate-700 font-medium space-y-1 hidden sm:block">
-                  <li>・現場に入り込み真因特定＋即座に実装</li>
-                  <li>・開発知見とコードを移管し自走まで完遂</li>
-                </ul>
-              </button>
-
-              <button type="button" data-model="sier" class="matrix-card text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-slate-50/80 hover:border-slate-400 transition-all focus:outline-none">
-                <span class="inline-block text-[10px] font-display font-bold uppercase tracking-wider text-slate-400 mb-1">Model B</span>
-                <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-2">従来型SIer・受託開発</h3>
-                <ul class="text-xs text-slate-600 space-y-1 hidden sm:block">
-                  <li>・分厚い要件定義書を前提とした大規模開発</li>
-                  <li>・仕様変更に弱く、現場との乖離が起きやすい</li>
-                </ul>
-              </button>
-
-              <button type="button" data-model="ses" class="matrix-card text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-slate-50/80 hover:border-slate-400 transition-all focus:outline-none">
-                <span class="inline-block text-[10px] font-display font-bold uppercase tracking-wider text-slate-400 mb-1">Model C</span>
-                <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-2">SES・スポット技術派遣</h3>
-                <ul class="text-xs text-slate-600 space-y-1 hidden sm:block">
-                  <li>・指示された作業の実装リソース補充</li>
-                  <li>・課題抽出や組織の自走化までは担わない</li>
-                </ul>
-              </button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between text-[11px] sm:text-xs font-bold text-slate-500 mt-1 mb-3 px-1">
-            <span>◀ 提言・ドキュメント中心</span>
-            <span class="text-brand-blue">現場実装・高速プロトタイプ ▶</span>
-          </div>
-
-          <div class="text-center">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-bold">
-              ▼ 確定仕様に基づく部分最適・単発開発
-            </span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5">
-          <div id="matrix-detail-panel" class="bg-brand-navy text-white rounded-3xl p-7 sm:p-9 shadow-soft border border-slate-800 transition-all">
-            <div class="flex items-center justify-between mb-4">
-              <span id="detail-badge" class="px-3 py-1 rounded-full bg-brand-blue text-white text-xs font-bold tracking-wide">
-                ★ 推奨アプローチ
-              </span>
-              <span class="text-xs text-slate-400">マトリクスをクリックして切替</span>
-            </div>
-            <h3 id="detail-title" class="text-2xl font-black mb-4">
-              当社のFDE支援サービス
-            </h3>
-            <p id="detail-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-              戦略コンサルティングの「業務課題への深い洞察」と、エンジニアリングの「高速実装力」を融合。現場の最前線に常駐し、仕様書作成に時間をかけることなく動くプロトタイプで業務を前進させます。
-            </p>
-            <div class="space-y-3 pt-4 border-t border-slate-700/80" id="detail-points">
-              <div class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-brand-blue/30 text-sky-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-                <span class="text-sm text-slate-200"><strong>立ち上がり速度：</strong>数日単位で動くプロトタイプを構築</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-brand-blue/30 text-sky-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-                <span class="text-sm text-slate-200"><strong>柔軟性：</strong>現場のフィードバックを即座に反映</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-brand-blue/30 text-sky-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-                <span class="text-sm text-slate-200"><strong>資産化：</strong>ソースコードと知見をすべて移管し内製化</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. COLLABORATION STANCE（成果を最大化する共創のスタンス） -->
-  <section id="stance" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-        <span class="inline-block font-display text-xs sm:text-sm font-extrabold tracking-widest uppercase text-brand-blue mb-3">
-          COLLABORATION STANCE
-        </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-brand-navy tracking-tight mb-4">
-          成果を最大化する共創のスタンス
-        </h2>
-        <p class="text-base sm:text-lg text-slate-600">
-          発注者と受注者という下請け関係ではなく、<br class="hidden sm:inline">
-          ひとつの技術チームとしてのパートナーシップを築きます。
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 lg:gap-4 items-stretch reveal">
-        <!-- BEFORE：従来の委託関係 -->
-        <div class="lg:col-span-5 bg-slate-100 rounded-3xl p-7 sm:p-9 border border-slate-200 flex flex-col justify-between">
-          <div>
-            <div class="inline-block px-3.5 py-1 rounded-full bg-slate-300 text-slate-700 font-display text-xs font-extrabold tracking-wider mb-4">
-              BEFORE：従来の委託関係
-            </div>
-            <h3 class="text-xl sm:text-2xl font-bold text-slate-700 mb-3">
-              厚い壁とドキュメント越しに<br>タスクを投げ合う分断構造
-            </h3>
-
-            <div class="my-6 bg-white/80 rounded-2xl p-4 border border-slate-200/80">
-              <svg viewBox="0 0 320 110" class="w-full h-28">
-                <circle cx="65" cy="42" r="14" fill="#94A3B8"/>
-                <path d="M43 85 C43 68, 87 68, 87 85" fill="#94A3B8"/>
-                <text x="65" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#64748B">貴社（発注側）</text>
-                
-                <rect x="150" y="12" width="20" height="82" rx="3" fill="#475569"/>
-                <line x1="150" y1="32" x2="170" y2="32" stroke="#CBD5E1" stroke-width="1.5"/>
-                <line x1="150" y1="52" x2="170" y2="52" stroke="#CBD5E1" stroke-width="1.5"/>
-                <line x1="150" y1="72" x2="170" y2="72" stroke="#CBD5E1" stroke-width="1.5"/>
-                <path d="M95 35 Q160 5 220 35" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
-                <rect x="148" y="2" width="24" height="16" rx="2" fill="#CBD5E1"/>
-
-                <circle cx="255" cy="42" r="14" fill="#94A3B8"/>
-                <path d="M233 85 C233 68, 277 68, 277 85" fill="#94A3B8"/>
-                <text x="255" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#64748B">外部ベンダー</text>
-              </svg>
-            </div>
-
-            <ul class="space-y-4 text-sm sm:text-base text-slate-600">
-              <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✕</span>
-                <div><strong class="text-slate-800">分厚い仕様書：</strong>事前の完全な要件確定を義務付け</div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✕</span>
-                <div><strong class="text-slate-800">契約の壁：</strong>現場の気づきによる仕様変更のたびに追加見積</div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✕</span>
-                <div><strong class="text-slate-800">丸投げ体質：</strong>開発プロセスが見えず自社にノウハウが蓄積しない</div>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="lg:col-span-1 flex items-center justify-center py-2">
-          <div class="w-12 h-12 rounded-full bg-brand-blue text-white flex items-center justify-center shadow-glow-blue rotate-90 lg:rotate-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
-            </svg>
-          </div>
-        </div>
-
-        <!-- AFTER：FDE共創モデル -->
-        <div class="lg:col-span-5 bg-brand-navy text-white rounded-3xl p-7 sm:p-9 border-2 border-brand-blue shadow-soft flex flex-col justify-between relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-40 h-40 bg-brand-blue/20 rounded-full blur-2xl pointer-events-none"></div>
-          <div>
-            <div class="inline-block px-3.5 py-1 rounded-full bg-brand-blue text-white font-display text-xs font-extrabold tracking-wider mb-4">
-              AFTER：FDE共創モデル
-            </div>
-            <h3 class="text-xl sm:text-2xl font-black text-white mb-3">
-              同じテーブルで高速改善を回し<br>技術と知見を直接バトンパス
-            </h3>
-
-            <div class="my-6 bg-slate-800/80 rounded-2xl p-4 border border-slate-700">
-              <svg viewBox="0 0 320 110" class="w-full h-28">
-                <ellipse cx="160" cy="52" rx="95" ry="38" fill="none" stroke="#0284C7" stroke-width="2.5" class="animate-dash"/>
-                <circle cx="95" cy="45" r="14" fill="#FFFFFF"/>
-                <path d="M73 86 C73 69, 117 69, 117 86" fill="#FFFFFF"/>
-                <text x="95" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#E2E8F0">貴社チーム</text>
-
-                <rect x="144" y="38" width="32" height="22" rx="4" fill="#0066CC"/>
-                <path d="M152 49 L158 54 L168 44" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-
-                <circle cx="225" cy="45" r="14" fill="#0284C7"/>
-                <path d="M203 86 C203 69, 247 69, 247 86" fill="#0284C7"/>
-                <text x="225" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#BAE6FD">FDEエンジニア</text>
-              </svg>
-            </div>
-
-            <ul class="space-y-4 text-sm sm:text-base text-slate-200">
-              <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✔</span>
-                <div><strong class="text-white">仕様書不要：</strong>現場のリアルな課題認識から即スタート</div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✔</span>
-                <div><strong class="text-white">アジャイル改善：</strong>その場での調整・方針転換を歓迎</div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✔</span>
-                <div><strong class="text-white">自立伴走：</strong>開発した技術とノウハウを顧客チームへ完全伝承</div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. SPECIFIC WORKFLOW（業務改善までの道のり） -->
-  <section id="workflow" class="py-20 lg:py-28 bg-brand-navy text-white bg-grid-dark relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-        <span class="inline-block font-display text-xs sm:text-sm font-extrabold tracking-widest uppercase text-sky-400 mb-3">
-          SPECIFIC WORKFLOW
-        </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight mb-4">
-          業務改善までの道のり
-        </h2>
-        <p class="text-base sm:text-lg text-slate-300">
-          現場フィードバックを即座に反映し、3フェーズを高速回転させて成果を最大化。<br class="hidden sm:inline">
-          課題の探索から現場への展開までワンストップで推進します。
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-16 reveal">
-        <!-- PHASE 01 -->
-        <div class="lg:col-span-3 bg-slate-900/90 border border-slate-700 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 font-display text-xs font-extrabold">PHASE 01</span>
-              <span class="text-xs text-slate-400">Discovery</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-6">事業の分析</h3>
-            <div class="space-y-3">
-              <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-white text-brand-navy font-display font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-                <div>
-                  <p class="font-bold text-sm text-white">現状分析</p>
-                  <p class="text-xs text-slate-400">現場業務の観察とデータ把握</p>
-                </div>
-              </div>
-              <div class="flex justify-center">
-                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-              </div>
-              <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-white text-brand-navy font-display font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-                <div>
-                  <p class="font-bold text-sm text-white">課題抽出</p>
-                  <p class="text-xs text-slate-400">現場も気づかない真因の特定</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">
-            最短数日でコア課題を定義
-          </div>
-        </div>
-
-        <!-- PHASE 02 -->
-        <div class="lg:col-span-6 bg-gradient-to-b from-slate-900 to-slate-900/95 border-2 border-brand-blue rounded-3xl p-6 sm:p-8 shadow-glow-blue relative">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div class="flex items-center gap-2">
-              <span class="px-3 py-1 rounded-lg bg-brand-blue text-white font-display text-xs font-extrabold">PHASE 02</span>
-              <span class="px-2.5 py-1 rounded-full bg-brand-blue/25 text-sky-300 text-xs font-bold">↻ 高速反復ループ</span>
-            </div>
-            <span class="text-xs text-sky-300 font-display font-semibold">Agile Prototyping</span>
-          </div>
-          <h3 class="text-xl sm:text-2xl font-black text-white mb-6">ソリューションの開発</h3>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 hover:border-brand-sky transition-colors">
-              <span class="inline-block font-display text-xs font-extrabold text-sky-400 mb-1">STEP 3</span>
-              <p class="font-bold text-sm text-white">考案</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">解決策の即時設計</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 hover:border-brand-sky transition-colors">
-              <span class="inline-block font-display text-xs font-extrabold text-sky-400 mb-1">STEP 4</span>
-              <p class="font-bold text-sm text-white">分析</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">技術・業務適合性評価</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 hover:border-brand-sky transition-colors">
-              <span class="inline-block font-display text-xs font-extrabold text-sky-400 mb-1">STEP 5</span>
-              <p class="font-bold text-sm text-white">検証</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">プロトタイプ現場投入</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 hover:border-brand-sky transition-colors">
-              <span class="inline-block font-display text-xs font-extrabold text-sky-400 mb-1">STEP 6</span>
-              <p class="font-bold text-sm text-white">アセスメント</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">現場フィードバック収集</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 hover:border-brand-sky transition-colors">
-              <span class="inline-block font-display text-xs font-extrabold text-sky-400 mb-1">STEP 7</span>
-              <p class="font-bold text-sm text-white">改修</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">その場でのチューニング</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 hover:border-brand-sky transition-colors">
-              <span class="inline-block font-display text-xs font-extrabold text-sky-400 mb-1">STEP 8</span>
-              <p class="font-bold text-sm text-white">テスト</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">実業務での有効性確認</p>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-sky-300">
-            <span>数日サイクルで 3〜8 を反復し精度を極限まで高めます</span>
-            <span class="font-display font-bold">FAST ITERATION</span>
-          </div>
-        </div>
-
-        <!-- PHASE 03 -->
-        <div class="lg:col-span-3 bg-slate-900/90 border border-slate-700 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-display text-xs font-extrabold">PHASE 03</span>
-              <span class="text-xs text-slate-400">Enablement</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-6">ソリューションの展開</h3>
-            <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-800/50 border border-emerald-500/30 space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-              <p class="font-extrabold text-base text-white">現場定着・自走化</p>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                本番環境への展開とともに、コード・設計知見・運用ノウハウを貴社チームへ完全移管。内製で継続改善できる状態を実現します。
-              </p>
-            </div>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-emerald-300 font-medium">
-            ブラックボックスゼロの完遂
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal max-w-4xl mx-auto">
-        <blockquote class="relative bg-white/5 backdrop-blur-sm border border-white/15 rounded-3xl p-8 sm:p-10 text-center">
-          <p class="text-lg sm:text-2xl font-bold text-white leading-relaxed tracking-wide">
-            ソフトウェアの価値は、仕様書の精密さではなく、<br class="hidden sm:inline">
-            <span class="text-sky-300 underline decoration-brand-blue decoration-2 underline-offset-8">現場の業務が実際に前進したかどうか</span>で決まる。
-          </p>
-          <footer class="mt-4 text-xs sm:text-sm font-display text-slate-400 tracking-wider">
-            — FDE Partner Initiative | maruwaSoft K.K.
-          </footer>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. お問い合わせ・無料相談セクション（マルワソフト仕様） -->
-  <section id="contact" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        
-        <!-- 左側：案内テキスト -->
-        <div class="lg:col-span-5 space-y-6 reveal">
-          <span class="inline-block font-display text-xs sm:text-sm font-extrabold tracking-widest uppercase text-brand-blue">
-            CONTACT &amp; CONSULTATION
-          </span>
-          <h2 class="text-2xl sm:text-4xl font-black text-brand-navy tracking-tight leading-tight">
-            資料請求・お問い合わせ
+    <!-- 3. セクション1：FDEの定義・価値 -->
+    <section id="definition" class="py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- セクションヘッダー -->
+        <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+          <p class="text-sm font-bold text-brand-500 tracking-widest uppercase mb-2">01 ｜ Definition & Value</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4">
+            現場に入り込み、事業成果を出す実装型人材
           </h2>
-          <p class="text-base text-slate-600 leading-relaxed">
-            FDE人材の参画や業務改善プロトタイプ開発、内製化支援に関するご相談は下記フォームよりお気軽にお問い合わせください。マルワソフト株式会社の担当者が迅速にご連絡し、貴社の状況に合った柔軟な進め方をご提案いたします。
+          <div class="w-16 h-1 bg-brand-500 mx-auto rounded-full mb-6"></div>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            FDE（Forward Deployed Engineer：前線配備型エンジニア）は、顧客の現場に直接入り込み、
+            <strong class="text-slate-900 font-bold">「課題発見」から「設計・開発」「現場定着」まで一気通貫で担う</strong>ハイブリッド人材です。
           </p>
+        </div>
 
-          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 space-y-4">
-            <h3 class="font-bold text-brand-navy text-sm flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
-              無料相談・資料請求でわかること
+        <!-- 3つの提供価値カード -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-200 transition-all duration-300 group fade-in-up">
+            <div class="w-14 h-14 rounded-2xl bg-brand-50 flex items-center justify-center mb-6 group-hover:bg-brand-500 transition-colors">
+              <i data-lucide="zap" class="w-7 h-7 text-brand-500 group-hover:text-white transition-colors"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">
+              圧倒的な課題解決スピード
             </h3>
-            <ul class="space-y-2.5 text-sm text-slate-600">
-              <li class="flex items-center gap-2.5">
-                <svg class="w-4 h-4 text-brand-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                <span>FDE人材サービス詳細資料（支援フロー・体制例）</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <svg class="w-4 h-4 text-brand-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                <span>貴社課題に対するプロトタイプ構築スコープのご提案</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <svg class="w-4 h-4 text-brand-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                <span>1名スポット参画〜チーム編成・内製化までのロードマップ</span>
-              </li>
-            </ul>
+            <p class="text-slate-600 leading-relaxed">
+              企画と開発の間の伝言ゲームを排除。現場の課題をヒアリングしたその場でプロトタイプを作成し、高速に実装・検証します。
+            </p>
           </div>
 
-          <div class="bg-brand-blueLight/70 rounded-2xl p-5 border border-blue-200/70">
-            <p class="text-xs font-bold text-brand-blue mb-1">既存サービスとの組み合わせも可能です</p>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              「まずはFDE人材1名で課題を整理・試作し、本格開発フェーズでは受託開発やSESエンジニアを追加する」といった柔軟な移行にもお応えします。
+          <!-- Card 2 -->
+          <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-200 transition-all duration-300 group fade-in-up" style="transition-delay: 100ms;">
+            <div class="w-14 h-14 rounded-2xl bg-brand-50 flex items-center justify-center mb-6 group-hover:bg-brand-500 transition-colors">
+              <i data-lucide="trending-up" class="w-7 h-7 text-brand-500 group-hover:text-white transition-colors"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">
+              ビジネス成果への直結
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+              「技術のための技術」や仕様書通りの納品ではなく、事業のKPI向上やROI最大化といった真のビジネス成果にコミットします。
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-200 transition-all duration-300 group fade-in-up" style="transition-delay: 200ms;">
+            <div class="w-14 h-14 rounded-2xl bg-brand-50 flex items-center justify-center mb-6 group-hover:bg-brand-500 transition-colors">
+              <i data-lucide="users" class="w-7 h-7 text-brand-500 group-hover:text-white transition-colors"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">
+              現場定着と内製化支援
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+              作って終わりではなく、実際の業務フローへの統合・運用まで見据えて設計。顧客チームへの知見移管を行い、自走化を支援します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. セクション2：従来モデルとの比較 -->
+    <section id="comparison" class="py-24 bg-white border-y border-slate-200/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- セクションヘッダー -->
+        <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+          <p class="text-sm font-bold text-brand-500 tracking-widest uppercase mb-2">02 ｜ Comparison</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4">
+            「提言」や「受託開発」の壁を超える
+          </h2>
+          <div class="w-16 h-1 bg-brand-500 mx-auto rounded-full mb-6"></div>
+          <p class="text-slate-600 text-base sm:text-lg">
+            従来の支援モデルで起きがちな「工程の分断」や「開発の長期化」を解消します。
+          </p>
+        </div>
+
+        <!-- 比較テーブル（レスポンシブ横スクロール対応） -->
+        <div class="overflow-x-auto pb-4 fade-in-up">
+          <table class="w-full min-w-[768px] border-collapse bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200">
+            <thead>
+              <tr>
+                <th class="p-6 text-left text-sm font-bold text-slate-500 bg-slate-50 border-b border-slate-200 w-1/5">
+                  比較軸
+                </th>
+                <th class="p-6 text-center text-base font-bold text-slate-700 bg-slate-50 border-b border-slate-200 w-1/4">
+                  SES・受託開発
+                </th>
+                <th class="p-6 text-center text-base font-bold text-slate-700 bg-slate-50 border-b border-slate-200 w-1/4">
+                  ITコンサルティング
+                </th>
+                <!-- FDEハイライト列 -->
+                <th class="p-6 text-center bg-gradient-to-br from-brand-500 to-brand-600 text-white border-b border-brand-600 w-[30%] relative">
+                  <div class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-1">おすすめ</div>
+                  <div class="text-xl font-black tracking-wide">当社のFDEモデル</div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm sm:text-base">
+              <!-- 行1 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="p-6 font-bold text-slate-800 bg-slate-50/50">立ち位置・役割</td>
+                <td class="p-6 text-center text-slate-600">仕様通りの実装・作業</td>
+                <td class="p-6 text-center text-slate-600">戦略立案・改善提言</td>
+                <td class="p-6 text-center font-bold text-brand-900 bg-brand-50/70 border-x-2 border-brand-200">
+                  課題発見〜実装・定着まで一気通貫
+                </td>
+              </tr>
+              <!-- 行2 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="p-6 font-bold text-slate-800 bg-slate-50/50">スピード感</td>
+                <td class="p-6 text-center text-slate-600">要件定義に数ヶ月を要する</td>
+                <td class="p-6 text-center text-slate-600">調査・資料作成に時間がかかる</td>
+                <td class="p-6 text-center font-bold text-brand-900 bg-brand-50/70 border-x-2 border-brand-200">
+                  週次の高速検証・プロトタイプ提示
+                </td>
+              </tr>
+              <!-- 行3 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="p-6 font-bold text-slate-800 bg-slate-50/50">開発の柔軟性</td>
+                <td class="p-6 text-center text-slate-600">仕様変更に追加費用・調整が発生</td>
+                <td class="p-6 text-center text-slate-600">実装は別ベンダーへ発注が必要</td>
+                <td class="p-6 text-center font-bold text-brand-900 bg-brand-50/70 border-x-2 border-brand-200">
+                  現場の状況に合わせアジャイルに軌道修正
+                </td>
+              </tr>
+              <!-- 行4 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="p-6 font-bold text-slate-800 bg-slate-50/50">成果へのコミット</td>
+                <td class="p-6 text-center text-slate-600">納期・システム稼働にコミット</td>
+                <td class="p-6 text-center text-slate-600">提案書の納品にコミット</td>
+                <td class="p-6 text-center font-bold text-brand-900 bg-brand-50/70 border-x-2 border-brand-200">
+                  事業KPIの達成・現場のROIにコミット
+                </td>
+              </tr>
+              <!-- 行5 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="p-6 font-bold text-slate-800 bg-slate-50/50">現場との距離感</td>
+                <td class="p-6 text-center text-slate-600">PMを介した間接的な連携</td>
+                <td class="p-6 text-center text-slate-600">経営層・企画部門との会議中心</td>
+                <td class="p-6 text-center font-bold text-brand-900 bg-brand-50/70 border-x-2 border-b-2 border-brand-200 rounded-b-xl">
+                  現場の業務部門と肩を並べて共創
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. セクション3：導入プロセス -->
+    <section id="process" class="py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- セクションヘッダー -->
+        <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+          <p class="text-sm font-bold text-brand-500 tracking-widest uppercase mb-2">03 ｜ Implementation Process</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4">
+            導入プロセス
+          </h2>
+          <div class="w-16 h-1 bg-brand-500 mx-auto rounded-full mb-6"></div>
+          <p class="text-slate-600 text-base sm:text-lg">
+            最短3ヶ月で価値を創出し、スムーズな運用定着・自走化へと導きます。
+          </p>
+        </div>
+
+        <!-- 4ステップ タイムラインカード -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          <!-- Step 1 -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm relative hover:border-brand-300 transition-colors fade-in-up">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-black tracking-wider">STEP 01</span>
+              <i data-lucide="search" class="w-6 h-6 text-brand-500"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">ヒアリング・課題診断</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              現状の業務フローと技術課題を整理し、優先的に解決すべきボトルネックを特定します。
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm relative hover:border-brand-300 transition-colors fade-in-up" style="transition-delay: 100ms;">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-black tracking-wider">STEP 02</span>
+              <i data-lucide="user-check" class="w-6 h-6 text-brand-500"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">FDE人材の選定・アサイン</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              貴社の業界特性や技術スタック、課題感に最適なFDEエンジニアをマッチングしチームを編成します。
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm relative hover:border-brand-300 transition-colors fade-in-up" style="transition-delay: 200ms;">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-black tracking-wider">STEP 03</span>
+              <i data-lucide="code-2" class="w-6 h-6 text-brand-500"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">現場配備・アジャイル実装</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              現場に入り込み、MVP（最小限のプロダクト）構築から本番適用まで高速イテレーションを実行します。
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-slate-900 rounded-2xl p-7 border border-slate-800 shadow-lg relative fade-in-up" style="transition-delay: 300ms;">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-brand-500 text-white text-xs font-black tracking-wider">STEP 04</span>
+              <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">運用定着・伴走支援</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              KPI検証と継続的な改善を実施。必要に応じた内製化支援やスムーズな運用引き継ぎを行います。
             </p>
           </div>
         </div>
 
-        <!-- 右側：お問い合わせフォーム -->
-        <div class="lg:col-span-7 reveal">
-          <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-slate-200">
-            <div id="form-success-message" class="hidden py-12 text-center space-y-5">
-              <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-                </svg>
+        <!-- スモールスタート案内バナー -->
+        <div class="mt-12 bg-gradient-to-r from-brand-50 to-amber-50 border border-brand-200 rounded-2xl p-6 sm:p-8 text-center fade-in-up">
+          <p class="text-base sm:text-lg font-bold text-slate-800">
+            まずは2週間の<span class="text-brand-600 mx-1">「課題診断スプリント」</span>からのスモールスタートも可能です。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. お問い合わせ・CTAセクション -->
+    <section id="contact" class="py-24 bg-white border-t border-slate-200/60">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 fade-in-up">
+          <p class="text-sm font-bold text-brand-500 tracking-widest uppercase mb-2">Contact</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4">
+            FDE人材の活用について、<br class="sm:hidden" />お気軽にご相談ください
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            課題の整理段階でも構いません。担当者より通常1営業日以内にご連絡いたします。
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm fade-in-up">
+          <form id="contact-form" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="company" class="block text-sm font-bold text-slate-700 mb-2">
+                  会社名 <span class="text-brand-500 ml-1">*</span>
+                </label>
+                <input type="text" id="company" required placeholder="例：マルワソフト株式会社"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow">
               </div>
-              <h3 class="text-2xl font-black text-brand-navy">お問い合わせを受け付けました</h3>
-              <p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
-                ご連絡いただきありがとうございます。マルワソフト株式会社 FDE支援担当より、1〜2営業日以内に資料のご案内および日程調整のご連絡を差し上げます。
-              </p>
-              <div class="pt-4">
-                <button type="button" id="reset-form-btn" class="px-6 py-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-colors">
-                  フォームに戻る
-                </button>
+              <div>
+                <label for="name" class="block text-sm font-bold text-slate-700 mb-2">
+                  お名前 <span class="text-brand-500 ml-1">*</span>
+                </label>
+                <input type="text" id="name" required placeholder="例：山田 太郎"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow">
               </div>
             </div>
 
-            <form id="fde-contact-form" novalidate class="space-y-6">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label for="company" class="block text-sm font-bold text-brand-navy mb-2">
-                    貴社名 <span class="text-brand-blue">*</span>
-                  </label>
-                  <input type="text" id="company" name="company" required placeholder="例：マルワソフト株式会社"
-                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all">
-                  <p class="error-msg hidden text-xs text-red-600 font-medium mt-1.5">貴社名を入力してください。</p>
-                </div>
+            <div>
+              <label for="email" class="block text-sm font-bold text-slate-700 mb-2">
+                メールアドレス <span class="text-brand-500 ml-1">*</span>
+              </label>
+              <input type="email" id="email" required placeholder="例：t-yamada@example.co.jp"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow">
+            </div>
 
-                <div>
-                  <label for="name" class="block text-sm font-bold text-brand-navy mb-2">
-                    お名前 <span class="text-brand-blue">*</span>
-                  </label>
-                  <input type="text" id="name" name="name" required placeholder="例：山田 太郎"
-                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all">
-                  <p class="error-msg hidden text-xs text-red-600 font-medium mt-1.5">お名前を入力してください。</p>
-                </div>
-              </div>
+            <div>
+              <label for="message" class="block text-sm font-bold text-slate-700 mb-2">
+                ご相談内容 <span class="text-brand-500 ml-1">*</span>
+              </label>
+              <textarea id="message" rows="4" required placeholder="現在抱えている課題や、FDE人材に期待する役割などをご記入ください。"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow resize-none"></textarea>
+            </div>
 
-              <div>
-                <label for="email" class="block text-sm font-bold text-brand-navy mb-2">
-                  ビジネス用メールアドレス <span class="text-brand-blue">*</span>
-                </label>
-                <input type="email" id="email" name="email" required placeholder="例：taro.yamada@example.co.jp"
-                  class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all">
-                <p class="error-msg hidden text-xs text-red-600 font-medium mt-1.5">有効なメールアドレスを入力してください。</p>
-              </div>
-
-              <div>
-                <span class="block text-sm font-bold text-brand-navy mb-3">
-                  ご検討中の形態（複数選択可）
-                </span>
-                <div class="flex flex-wrap gap-2.5">
-                  <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition-colors bg-slate-50/60 text-xs sm:text-sm font-medium text-slate-700">
-                    <input type="checkbox" name="style" value="FDE人材の参画" class="w-4 h-4 accent-brand-blue rounded">
-                    <span>FDE人材の参画（1名〜）</span>
-                  </label>
-                  <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition-colors bg-slate-50/60 text-xs sm:text-sm font-medium text-slate-700">
-                    <input type="checkbox" name="style" value="業務改善プロトタイプ開発" class="w-4 h-4 accent-brand-blue rounded">
-                    <span>業務改善プロトタイプ開発</span>
-                  </label>
-                  <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition-colors bg-slate-50/60 text-xs sm:text-sm font-medium text-slate-700">
-                    <input type="checkbox" name="style" value="内製化・自走支援" class="w-4 h-4 accent-brand-blue rounded">
-                    <span>内製化・自走支援</span>
-                  </label>
-                </div>
-              </div>
-
-              <div>
-                <span class="block text-sm font-bold text-brand-navy mb-3">
-                  現在お抱えの課題・ご関心（複数選択可）
-                </span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition-colors bg-slate-50/50">
-                    <input type="checkbox" name="challenges" value="戦略のみで停止" class="w-4 h-4 accent-brand-blue rounded">
-                    <span class="text-xs sm:text-sm font-medium text-slate-700">コンサル提言が実装に進まない</span>
-                  </label>
-                  <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition-colors bg-slate-50/50">
-                    <input type="checkbox" name="challenges" value="要件定義の長期化" class="w-4 h-4 accent-brand-blue rounded">
-                    <span class="text-xs sm:text-sm font-medium text-slate-700">要件定義が長期化している</span>
-                  </label>
-                  <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition-colors bg-slate-50/50">
-                    <input type="checkbox" name="challenges" value="現場との乖離" class="w-4 h-4 accent-brand-blue rounded">
-                    <span class="text-xs sm:text-sm font-medium text-slate-700">現場に定着するシステムを作りたい</span>
-                  </label>
-                  <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition-colors bg-slate-50/50">
-                    <input type="checkbox" name="challenges" value="完全内製化・自走支援" class="w-4 h-4 accent-brand-blue rounded">
-                    <span class="text-xs sm:text-sm font-medium text-slate-700">丸投げをやめ内製化・自走したい</span>
-                  </label>
-                </div>
-              </div>
-
-              <div>
-                <label for="message" class="block text-sm font-bold text-brand-navy mb-2">
-                  ご相談内容・プロジェクト背景（任意）
-                </label>
-                <textarea id="message" name="message" rows="4" placeholder="対象業務や検討中のテーマ、資料請求のご希望などをご自由にご記入ください。"
-                  class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all"></textarea>
-              </div>
-
-              <div>
-                <button type="submit" class="w-full py-4 px-8 rounded-2xl bg-brand-blue text-white font-bold text-base hover:bg-brand-blueDark transition-all shadow-glow-blue flex items-center justify-center gap-2">
-                  <span>無料相談・サービス資料を請求する</span>
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                  </svg>
-                </button>
-                <p class="text-[11px] text-slate-400 text-center mt-3">
-                  ※ご入力いただいた情報は、マルワソフト株式会社の<a href="https://www.maruwasoft.co.jp/privacy.html" class="underline hover:text-slate-600">プライバシーポリシー</a>に基づき厳重に管理いたします。
-                </p>
-              </div>
-            </form>
-          </div>
+            <div class="pt-2 text-center">
+              <button type="submit" id="submit-btn"
+                class="w-full sm:w-auto min-w-[260px] inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/35 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                <span>お問い合わせを送信する</span>
+                <i data-lucide="send" class="w-4 h-4 ml-2"></i>
+              </button>
+            </div>
+          </form>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- 関連キーワード・サービス一覧戻り導線 -->
-  <div class="bg-slate-50 border-t border-slate-200 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-bold text-slate-500 mr-1">関連キーワード：</span>
-        <a href="https://www.maruwasoft.co.jp/service.html" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs text-slate-700 hover:border-brand-blue hover:text-brand-blue transition-colors">FDE人材</a>
-        <a href="https://www.maruwasoft.co.jp/service.html" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs text-slate-700 hover:border-brand-blue hover:text-brand-blue transition-colors">人材派遣・SES</a>
-        <a href="https://www.maruwasoft.co.jp/service.html" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs text-slate-700 hover:border-brand-blue hover:text-brand-blue transition-colors">受託開発</a>
-        <a href="https://www.maruwasoft.co.jp/service.html" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs text-slate-700 hover:border-brand-blue hover:text-brand-blue transition-colors">DX推進・内製化支援</a>
-      </div>
-      <a href="https://www.maruwasoft.co.jp/service.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-navy hover:text-brand-blue transition-colors shrink-0">
-        <span>← サービス一覧（Service）へ戻る</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- 9. マルワソフト株式会社 コーポレート共通フッター -->
-  <footer class="bg-brand-navy text-slate-300 border-t border-slate-800 py-14">
+  <!-- 7. フッター -->
+  <footer class="bg-slate-900 text-slate-300 py-14 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-800">
-        <div>
-          <p class="font-display font-extrabold text-white text-xl sm:text-2xl tracking-tight leading-none">
-            maruwa<span class="text-sky-400">Soft</span>
-            <span class="text-xs font-medium text-slate-300 ml-2.5">マルワソフト株式会社</span>
-          </p>
-          <p class="text-xs text-slate-400 mt-2">
-            FDE人材・支援サービス（Forward Deployed Engineer）
-          </p>
-        </div>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <!-- フッターロゴ -->
+        <a href="https://www.maruwasoft.co.jp/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 group h-12">
+          <svg class="h-8 w-auto text-brand-500 group-hover:opacity-90 transition-opacity" viewBox="0 0 540 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 60 10 C 27 10 0 32.5 0 60 C 0 87.5 27 110 60 110 C 93 110 120 87.5 120 60 C 120 32.5 93 10 60 10 Z M 60 26 C 81.5 26 99 41.2 99 60 C 99 78.8 81.5 94 60 94 C 38.5 94 21 78.8 21 60 C 21 41.2 38.5 26 60 26 Z" fill="currentColor"/>
+            <text x="145" y="78" font-family="'Inter', 'Noto Sans JP', sans-serif" font-size="54" font-weight="700" fill="currentColor" letter-spacing="-1">maruwaSoft</text>
+          </svg>
+        </a>
 
-        <div class="flex flex-wrap gap-6 text-xs sm:text-sm font-bold">
-          <a href="https://www.maruwasoft.co.jp/service.html" class="hover:text-white transition-colors">Service</a>
-          <a href="https://www.maruwasoft.co.jp/company.html" class="hover:text-white transition-colors">Company</a>
-          <a href="https://www.maruwasoft.co.jp/recruit.html" class="hover:text-white transition-colors">Recruit</a>
-          <a href="#contact" class="text-sky-400 hover:text-sky-300 transition-colors">Contact</a>
+        <!-- 外部リンク等 -->
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+          <a href="#definition" class="hover:text-brand-400 transition-colors">FDEの定義・価値</a>
+          <a href="#comparison" class="hover:text-brand-400 transition-colors">従来モデルとの比較</a>
+          <a href="#process" class="hover:text-brand-400 transition-colors">導入プロセス</a>
+          <a href="https://www.maruwasoft.co.jp/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-brand-400 hover:text-brand-300 font-semibold transition-colors">
+            コーポレートサイト
+            <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+          </a>
         </div>
       </div>
 
-      <!-- 拠点情報・認証資格 -->
-      <div class="py-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-400 border-b border-slate-800/80">
-        <div class="space-y-1.5">
-          <p><strong class="text-slate-200">東京本社：</strong>〒107-0052 東京都港区赤坂3-11-3 赤坂中川ビルディング6F</p>
-          <p><strong class="text-slate-200">東海事業所：</strong>〒509-9132 岐阜県中津川市千旦林2382-15</p>
-        </div>
-        <div class="space-y-1.5 md:text-right">
-          <p>労働者派遣事業許可 / 派 13-310316　有料職業紹介事業許可 / 13-ユ-309456</p>
-          <p>プライバシーマーク / 22000137</p>
-        </div>
-      </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <p>&copy; maruwaSoft.</p>
-        <div class="flex items-center gap-5">
-          <a href="https://www.maruwasoft.co.jp/privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
-          <a href="https://www.maruwasoft.co.jp/service.html" class="hover:text-white transition-colors">サービス一覧</a>
-        </div>
+      <div class="mt-10 pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
+        &copy; 2026 Maruwa Soft Co., Ltd. All Rights Reserved.
       </div>
     </div>
   </footer>
 
-  <!-- インタラクティブ制御スクリプト -->
+  <!-- 送信完了トースト通知 -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm">
+      <div class="w-8 h-8 rounded-full bg-brand-500/20 flex items-center justify-center shrink-0">
+        <i data-lucide="check-circle" class="w-5 h-5 text-brand-400"></i>
+      </div>
+      <div>
+        <h4 class="font-bold text-sm">送信が完了しました</h4>
+        <p class="text-xs text-slate-300 mt-0.5">お問い合わせありがとうございます。担当者より折り返しご連絡いたします。</p>
+      </div>
+    </div>
+  </div>
+
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. モバイルメニュー開閉制御
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const iconOpen = document.getElementById('menu-icon-open');
-      const iconClose = document.getElementById('menu-icon-close');
-      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    // Lucide Icons の初期化
+    lucide.createIcons();
 
-      function toggleMobileMenu() {
-        const isHidden = mobileMenu.classList.contains('hidden');
-        if (isHidden) {
-          mobileMenu.classList.remove('hidden');
-          iconOpen.classList.add('hidden');
-          iconClose.classList.remove('hidden');
-        } else {
-          mobileMenu.classList.add('hidden');
-          iconOpen.classList.remove('hidden');
-          iconClose.classList.add('hidden');
+    // モバイルメニューの開閉制御
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    // モバイルメニュー内リンククリック時にメニューを閉じる
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // スクロールアニメーション (Intersection Observer)
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.12
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
-      }
-
-      if (mobileMenuBtn) {
-        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-      }
-
-      mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          iconOpen.classList.remove('hidden');
-          iconClose.classList.add('hidden');
-        });
       });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
 
-      // 2. スクロールフェードインアニメーション
-      const revealElements = document.querySelectorAll('.reveal');
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
-      });
+    // お問い合わせフォームの送信処理（トースト表示）
+    const contactForm = document.getElementById('contact-form');
+    const toast = document.getElementById('toast');
+    let toastTimeout;
 
-      revealElements.forEach(el => revealObserver.observe(el));
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // フォームをリセット
+      contactForm.reset();
 
-      // 3. ポジショニングマトリクス インタラクティブ切り替え
-      const modelData = {
-        fde: {
-          badge: '★ 推奨アプローチ（空白地帯を埋める新モデル）',
-          badgeClass: 'bg-brand-blue text-white',
-          title: '当社のFDE支援サービス',
-          desc: '戦略コンサルティングの「業務課題への深い洞察」と、エンジニアリングの「高速実装力」を融合。現場の最前線に常駐し、仕様書作成に時間をかけることなく動くプロトタイプで業務を前進させ、開発知見とコードをすべて移管します。',
-          points: [
-            '<strong>立ち上がり速度：</strong>数日単位で動くプロトタイプを構築',
-            '<strong>柔軟性：</strong>1名からのスポット参画・現場のフィードバック即時反映',
-            '<strong>資産化：</strong>ソースコードと知見をすべて移管し内製化・自走を完遂'
-          ]
-        },
-        consulting: {
-          badge: '比較対象 A：上流提言特化型',
-          badgeClass: 'bg-slate-700 text-slate-200',
-          title: '戦略・ITコンサルティング',
-          desc: '経営課題の整理やDXロードマップ策定など上流工程に強みを持ちますが、実際のシステム実装や現場定着は顧客自身や別ベンダーに委ねられるため、実行段階で停滞するケースが少なくありません。',
-          points: [
-            '<strong>強み：</strong>経営戦略・業務プロセスの体系的な整理',
-            '<strong>課題：</strong>実装フェーズへの移行に時間と別コストが発生',
-            '<strong>現場感：</strong>会議室でのヒアリング中心で現場の真因を見落としやすい'
-          ]
-        },
-        sier: {
-          badge: '比較対象 B：ウォーターフォール型',
-          badgeClass: 'bg-slate-700 text-slate-200',
-          title: '従来型SIer・受託開発',
-          desc: '確定した要件定義書に基づき大規模で堅牢なシステムを構築するのに適していますが、開発着手までに長期の仕様策定が必要となり、変化の速い現場課題やアジャイルな改善には不向きです。',
-          points: [
-            '<strong>強み：</strong>大規模基幹システム等の確定仕様に対する高い品質管理',
-            '<strong>課題：</strong>仕様変更のたびに追加見積と期間延長が発生',
-            '<strong>知見移転：</strong>納品後の運用・改修がブラックボックス化しやすい'
-          ]
-        },
-        ses: {
-          badge: '比較対象 C：労働力補充型',
-          badgeClass: 'bg-slate-700 text-slate-200',
-          title: 'SES・スポット技術派遣',
-          desc: '不足している開発リソースを時間単位で補うには有効ですが、基本的に顧客側からの指示待ちとなるため、業務課題の抽出や事業視点でのソリューション提案、組織の自走化までは担えません。',
-          points: [
-            '<strong>強み：</strong>特定の技術スキルを持つ人員の迅速な確保',
-            '<strong>課題：</strong>要件定義や業務改善の企画は顧客側で完結させる必要あり',
-            '<strong>伴走範囲：</strong>実装作業中心のため課題解決・内製化支援は範囲外になりやすい'
-          ]
-        }
-      };
+      // トースト通知を表示
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
 
-      const matrixCards = document.querySelectorAll('.matrix-card');
-      const detailBadge = document.getElementById('detail-badge');
-      const detailTitle = document.getElementById('detail-title');
-      const detailDesc = document.getElementById('detail-desc');
-      const detailPoints = document.getElementById('detail-points');
-
-      function updateMatrixDetail(modelKey) {
-        const data = modelData[modelKey];
-        if (!data) return;
-
-        matrixCards.forEach(card => {
-          const isTarget = card.dataset.model === modelKey;
-          if (isTarget) {
-            if (modelKey === 'fde') {
-              card.className = 'matrix-card active-matrix text-left p-4 sm:p-5 rounded-2xl border-2 border-brand-blue bg-brand-blueLight/70 shadow-glow-blue transition-all focus:outline-none relative overflow-hidden';
-            } else {
-              card.className = 'matrix-card active-matrix text-left p-4 sm:p-5 rounded-2xl border-2 border-brand-navy bg-white shadow-card transition-all focus:outline-none';
-            }
-          } else {
-            if (card.dataset.model === 'fde') {
-              card.className = 'matrix-card text-left p-4 sm:p-5 rounded-2xl border-2 border-brand-blue/40 bg-brand-blueLight/30 hover:border-brand-blue transition-all focus:outline-none relative overflow-hidden';
-            } else {
-              card.className = 'matrix-card text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-slate-50/80 hover:border-slate-400 transition-all focus:outline-none';
-            }
-          }
-        });
-
-        detailBadge.textContent = data.badge;
-        detailBadge.className = `px-3 py-1 rounded-full text-xs font-bold tracking-wide ${data.badgeClass}`;
-        detailTitle.textContent = data.title;
-        detailDesc.textContent = data.desc;
-        detailPoints.innerHTML = data.points.map(pt => `
-          <div class="flex items-start gap-3">
-            <span class="w-5 h-5 rounded-full ${modelKey === 'fde' ? 'bg-brand-blue/30 text-sky-300' : 'bg-slate-700 text-slate-300'} flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-            <span class="text-sm text-slate-200">${pt}</span>
-          </div>
-        `).join('');
-      }
-
-      matrixCards.forEach(card => {
-        card.addEventListener('click', () => updateMatrixDetail(card.dataset.model));
-        card.addEventListener('mouseenter', () => updateMatrixDetail(card.dataset.model));
-      });
-
-      // 4. お問い合わせフォーム バリデーション＆送信フィードバック
-      const contactForm = document.getElementById('fde-contact-form');
-      const successMessage = document.getElementById('form-success-message');
-      const resetFormBtn = document.getElementById('reset-form-btn');
-
-      if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          let isValid = true;
-
-          const companyInput = document.getElementById('company');
-          const nameInput = document.getElementById('name');
-          const emailInput = document.getElementById('email');
-
-          function validateField(input, condition) {
-            const errorEl = input.parentElement.querySelector('.error-msg');
-            if (!condition) {
-              input.classList.add('border-red-500', 'bg-red-50/40');
-              if (errorEl) errorEl.classList.remove('hidden');
-              isValid = false;
-            } else {
-              input.classList.remove('border-red-500', 'bg-red-50/40');
-              if (errorEl) errorEl.classList.add('hidden');
-            }
-          }
-
-          validateField(companyInput, companyInput.value.trim().length > 0);
-          validateField(nameInput, nameInput.value.trim().length > 0);
-          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          validateField(emailInput, emailRegex.test(emailInput.value.trim()));
-
-          if (isValid) {
-            contactForm.classList.add('hidden');
-            successMessage.classList.remove('hidden');
-            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        });
-      }
-
-      if (resetFormBtn) {
-        resetFormBtn.addEventListener('click', () => {
-          contactForm.reset();
-          contactForm.classList.remove('hidden');
-          successMessage.classList.add('hidden');
-        });
-      }
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 5000);
     });
   </script>
 </body>
