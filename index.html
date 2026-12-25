@@ -63,8 +63,8 @@
       <div class="flex justify-between items-center h-20">
         <!-- マルワソフト株式会社 添付ロゴ差し替え -->
         <a href="https://www.maruwasoft.co.jp/" target="_blank" rel="noopener noreferrer" class="flex items-center group" aria-label="マルワソフト株式会社 公式サイトへ">
-  <img src="./maruwalogo.png" alt="マルワソフト株式会社" class="h-9 w-auto object-contain group-hover:opacity-90 transition-opacity">
-</a>
+          <img src="./maruwalogo.png" alt="マルワソフト株式会社" class="h-9 w-auto object-contain group-hover:opacity-90 transition-opacity">
+        </a>
 
         <!-- デスクトップナビゲーション -->
         <nav class="hidden md:flex items-center gap-8">
@@ -365,6 +365,12 @@
           <p class="text-slate-600 text-base sm:text-lg">
             課題の整理段階でも構いません。担当者より通常1営業日以内にご連絡いたします。
           </p>
+          <p class="mt-3 text-sm text-slate-500">
+            直接メールでのご連絡はこちら：
+            <a href="mailto:fde-service@maruwasoft.co.jp" class="font-bold text-brand-600 hover:text-brand-700 underline decoration-brand-300 underline-offset-4">
+              fde-service@maruwasoft.co.jp
+            </a>
+          </p>
         </div>
 
         <div class="bg-slate-50 rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm fade-in-up">
@@ -405,9 +411,12 @@
             <div class="pt-2 text-center">
               <button type="submit" id="submit-btn"
                 class="w-full sm:w-auto min-w-[260px] inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/35 transition-all transform hover:-translate-y-0.5 cursor-pointer">
-                <span>お問い合わせを送信する</span>
+                <span>お問い合わせメールを作成する</span>
                 <i data-lucide="send" class="w-4 h-4 ml-2"></i>
               </button>
+              <p class="mt-3 text-xs text-slate-500">
+                ※ボタンを押すと、入力内容が反映された状態でお使いのメールソフトが起動します（宛先：fde-service@maruwasoft.co.jp）。
+              </p>
             </div>
           </form>
         </div>
@@ -432,6 +441,10 @@
           <a href="#definition" class="hover:text-brand-400 transition-colors">FDEの定義・価値</a>
           <a href="#comparison" class="hover:text-brand-400 transition-colors">従来モデルとの比較</a>
           <a href="#process" class="hover:text-brand-400 transition-colors">導入プロセス</a>
+          <a href="mailto:fde-service@maruwasoft.co.jp" class="inline-flex items-center hover:text-brand-400 transition-colors">
+            <i data-lucide="mail" class="w-3.5 h-3.5 mr-1"></i>
+            fde-service@maruwasoft.co.jp
+          </a>
           <a href="https://www.maruwasoft.co.jp/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-brand-400 hover:text-brand-300 font-semibold transition-colors">
             コーポレートサイト
             <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
@@ -449,11 +462,11 @@
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm">
       <div class="w-8 h-8 rounded-full bg-brand-500/20 flex items-center justify-center shrink-0">
-        <i data-lucide="check-circle" class="w-5 h-5 text-brand-400"></i>
+        <i data-lucide="mail-check" class="w-5 h-5 text-brand-400"></i>
       </div>
       <div>
-        <h4 class="font-bold text-sm">送信が完了しました</h4>
-        <p class="text-xs text-slate-300 mt-0.5">お問い合わせありがとうございます。担当者より折り返しご連絡いたします。</p>
+        <h4 class="font-bold text-sm">メール作成画面を起動しました</h4>
+        <p class="text-xs text-slate-300 mt-0.5">内容をご確認のうえ送信してください（宛先：fde-service@maruwasoft.co.jp）。</p>
       </div>
     </div>
   </div>
@@ -491,15 +504,36 @@
     }, observerOptions);
     document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
 
-    // お問い合わせフォームの送信処理（トースト表示）
+    // お問い合わせフォームの送信処理（mailto起動＋トースト表示）
     const contactForm = document.getElementById('contact-form');
     const toast = document.getElementById('toast');
+    const CONTACT_EMAIL = 'fde-service@maruwasoft.co.jp';
     let toastTimeout;
 
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      // フォームをリセット
-      contactForm.reset();
+
+      const company = document.getElementById('company').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const subject = `【FDE人材提案サービス】お問い合わせ（${company}）`;
+      const body = [
+        'FDE人材提案サービス お問い合わせ',
+        '----------------------------------------',
+        `会社名：${company}`,
+        `お名前：${name}`,
+        `メールアドレス：${email}`,
+        '',
+        '【ご相談内容】',
+        message,
+        '----------------------------------------'
+      ].join('\r\n');
+
+      // mailto リンクでメールソフトを起動
+      const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
 
       // トースト通知を表示
       toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
@@ -509,7 +543,7 @@
       toastTimeout = setTimeout(() => {
         toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
         toast.classList.remove('translate-y-0', 'opacity-100');
-      }, 5000);
+      }, 6000);
     });
   </script>
 </body>
